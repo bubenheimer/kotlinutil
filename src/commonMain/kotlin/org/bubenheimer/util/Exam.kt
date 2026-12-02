@@ -182,19 +182,19 @@ public fun <T> examIsOneOf(value: T, iterable: Iterable<T>, msg: String = "") {
 
 public fun examIsOneOf(value: Int, vararg set: Int, msg: String = "") {
     if (set.none { value == it }) {
-        throw IllegalStateException("$value is not in set $set  msg: \"$msg\"")
+        throw IllegalStateException("$value is not in set ${set.contentToString()}  msg: \"$msg\"")
     }
 }
 
 public fun examIsOneOf(value: Long, vararg set: Long, msg: String = "") {
     if (set.none { value == it }) {
-        throw IllegalStateException("$value is not in set $set  msg: \"$msg\"")
+        throw IllegalStateException("$value is not in set ${set.contentToString()}  msg: \"$msg\"")
     }
 }
 
 public fun examIsOneOf(value: Any?, vararg set: Any, msg: String = "") {
     if (set.none { value == it }) {
-        throw IllegalStateException("$value is not in set $set  msg: \"$msg\"")
+        throw IllegalStateException("$value is not in set ${set.contentToString()}  msg: \"$msg\"")
     }
 }
 
@@ -206,18 +206,20 @@ public fun <T> examNotOneOf(value: T, iterable: Iterable<T>, msg: String = "") {
 
 public fun examNotOneOf(value: Int, vararg set: Int, msg: String = "") {
     if (set.any { value == it }) {
-        throw IllegalStateException("$value is in set $set  msg: \"$msg\"")
+        throw IllegalStateException("$value is in set ${set.contentToString()}  msg: \"$msg\"")
     }
 }
 
 public fun examNotOneOf(value: Long, vararg set: Long, msg: String = "") {
     if (set.any { value == it }) {
-        throw IllegalStateException("$value is in set $set  msg: \"$msg\"")
+        throw IllegalStateException("$value is in set ${set.contentToString()}  msg: \"$msg\"")
     }
 }
 
 public fun examNotOneOf(value: Any?, vararg set: Any, msg: String = "") {
-    if (set.any { value == it }) throw IllegalStateException("$value is in set $set  msg: \"$msg\"")
+    if (set.any { value == it }) {
+        throw IllegalStateException("$value is in set ${set.contentToString()}  msg: \"$msg\"")
+    }
 }
 
 public fun examIsTrue(value: Boolean, msg: String = "") {
