@@ -36,6 +36,7 @@ kotlin {
 
                 compilerOptions {
                     verbose = true
+                    freeCompilerArgs.add("-Xreturn-value-checker=full")
                 }
             }
         }

@@ -241,8 +241,8 @@ public fun examFail(msg: String = "", function: () -> Any?) {
     contract { callsInPlace(function, InvocationKind.AT_MOST_ONCE) }
 
     try {
-        function()
-    } catch (e: Throwable) {
+        val _ = function()
+    } catch (_: Throwable) {
         return
     }
     throw IllegalStateException("Function did not fail  msg: \"$msg\"")
@@ -261,7 +261,7 @@ public fun examNoFail(msg: String = "", function: () -> Any?) {
     contract { callsInPlace(function, InvocationKind.EXACTLY_ONCE) }
 
     try {
-        function()
+        val _ = function()
     } catch (e: Throwable) {
         throw IllegalStateException("Function failed with exception \"$e\"  msg: \"$msg\"", e)
     }
