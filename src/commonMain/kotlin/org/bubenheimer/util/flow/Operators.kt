@@ -20,8 +20,15 @@ import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.SendChannel
 import kotlinx.coroutines.channels.awaitClose
-import kotlinx.coroutines.flow.*
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.FlowCollector
+import kotlinx.coroutines.flow.buffer
+import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.consumeAsFlow
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onCompletion
 import kotlin.time.Duration
+import kotlinx.coroutines.delay as topLevelDelay
 
 /**
  * The returned flow passes through all elements but never completes normally.
@@ -72,14 +79,14 @@ public fun <T> Flow<T>.filterByPrevious(filter: (T, T) -> Boolean): Flow<T> = fl
 
 public fun <T> Flow<T>.delay(duration: Duration): Flow<T> = flow {
     collect {
-        delay(duration)
+        topLevelDelay(duration)
         emit(it)
     }
 }
 
 public fun Flow<Duration>.delay(): Flow<Unit> = flow {
     collect {
-        delay(it)
+        topLevelDelay(it)
         emit(Unit)
     }
 }
